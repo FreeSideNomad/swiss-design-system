@@ -1,0 +1,57 @@
+/* ============================================================
+   SWISS — base reset & primitives layered on the tokens.
+   Kept minimal; components own their own styling.
+   ============================================================ */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  line-height: var(--lh-normal);
+  color: var(--text-body);
+  background: var(--surface-page);
+}
+
+/* Typographic helpers (optional, semantic) */
+.swiss-display {
+  font-family: var(--font-sans);
+  font-weight: var(--fw-black);
+  font-size: var(--fs-display-l);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--ls-tighter);
+  color: var(--text-strong);
+}
+.swiss-heading {
+  font-weight: var(--fw-bold);
+  font-size: var(--fs-heading);
+  line-height: var(--lh-snug);
+  letter-spacing: var(--ls-tight);
+  color: var(--text-strong);
+}
+.swiss-overline {
+  font-weight: var(--fw-semibold);
+  font-size: var(--fs-overline);
+  line-height: 1;
+  letter-spacing: var(--ls-overline);
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.swiss-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+
+::selection { background: var(--brand); color: #fafafa; }
+
+a { color: var(--text-link); text-decoration: none; }
+a:hover { text-decoration: underline; }

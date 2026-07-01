@@ -1,0 +1,96 @@
+/* ============================================================
+   Ledger — Color tokens
+   Source of truth: apps/web/src/index.css (tvmsoftware/ledger-ui-demo).
+   Deep navy "ink" accent · warm sand neutrals · red = destructive only.
+   ============================================================ */
+
+:root {
+  /* ---- Accent: Ledger ink (deep navy) — the single brand colour ---- */
+  --navy-50:  #eef2f7;
+  --navy-100: #d6e0ec;
+  --navy-200: #aebfd4;
+  --navy-300: #7d97ba;
+  --navy-400: #40628f;
+  --navy-500: #0b2545;   /* accent — primary, focus ring, selected */
+  --navy-600: #091f3c;
+  --navy-700: #081b33;
+  --navy-800: #05121f;
+
+  /* ---- Destructive red (state only) ---- */
+  --red-50:  #fee2e2;   /* destructive-bg */
+  --red-100: #fecaca;
+  --red-200: #f7a8a8;
+  --red-500: #b91c1c;   /* destructive */
+  --red-600: #991818;
+  --red-700: #7f1414;
+  --red-800: #601010;
+
+  /* ---- Warm sand neutrals (Radix sand-inspired) ---- */
+  --neutral-0:   #ffffff;
+  --neutral-50:  #fdfdfc;   /* surface-1 */
+  --neutral-100: #f9f9f8;   /* surface-2 */
+  --neutral-200: #f2f2f0;   /* panel */
+  --neutral-300: #dfdfdc;   /* border */
+  --neutral-400: #bfbfba;   /* border-strong */
+  --neutral-500: #8f8e8a;
+  --neutral-600: #6f6e6a;   /* muted */
+  --neutral-700: #4a4945;
+  --neutral-800: #302f2c;
+  --neutral-900: #201f1c;   /* fg */
+
+  /* ---- Status (from ground truth) ---- */
+  --green-100: #dcfce7;   /* success-bg */
+  --green-500: #166534;   /* success */
+  --green-600: #115229;
+  --amber-100: #fef3c7;   /* warning-bg */
+  --amber-500: #854d0e;   /* warning */
+  --amber-600: #6b3e0b;
+  --blue-100:  #dbe7fb;   /* info (derived — not in ground truth) */
+  --blue-500:  #175cd3;
+  --blue-600:  #1249a8;
+
+  /* =========================================================
+     Semantic aliases — reference these in components
+     ========================================================= */
+
+  /* Brand = Ledger ink */
+  --brand:            var(--navy-500);
+  --brand-hover:      #143a68;
+  --brand-active:     var(--navy-700);
+  --brand-subtle:     var(--navy-50);
+  --on-brand:         #fafafa;   /* accent-fg */
+
+  /* Text */
+  --text-strong:      var(--neutral-900);
+  --text-body:        var(--neutral-700);
+  --text-muted:       var(--neutral-600);
+  --text-subtle:      var(--neutral-500);
+  --text-inverse:     #fafafa;
+  --text-brand:       var(--navy-500);
+  --text-link:        var(--navy-500);
+
+  /* Surfaces */
+  --surface-page:     var(--neutral-50);
+  --surface-card:     var(--neutral-0);
+  --surface-raised:   var(--neutral-0);
+  --surface-sunken:   var(--neutral-200);
+  --surface-inverse:  var(--neutral-900);
+  --surface-brand:    var(--navy-500);
+
+  /* Borders / lines */
+  --border-subtle:    var(--neutral-300);
+  --border-default:   var(--neutral-300);
+  --border-strong:    var(--neutral-400);
+  --border-brand:     var(--navy-500);
+  --focus-ring:       var(--navy-500);
+
+  /* Status semantics */
+  --status-ok-fg:     var(--green-600);
+  --status-ok-bg:     var(--green-100);
+  --status-warn-fg:   var(--amber-600);
+  --status-warn-bg:   var(--amber-100);
+  --status-error-fg:  var(--red-700);
+  --status-error-bg:  var(--red-50);
+  --status-info-fg:   var(--blue-600);
+  --status-info-bg:   var(--blue-100);
+}

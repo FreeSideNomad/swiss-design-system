@@ -1,0 +1,48 @@
+<!-- @dsCard group="Components" viewport="700x520" name="Data — KPIs, table, pipeline & freshness" subtitle="Stats, sortable table, pipeline status, data recency" -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../styles.css">
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="../../_ds_bundle.js"></script>
+<style> body { margin:0; padding:24px; background:var(--surface-page); } .lbl{font:var(--fw-semibold) var(--fs-overline)/1 var(--font-sans);letter-spacing:var(--ls-overline);text-transform:uppercase;color:var(--text-subtle);margin:0 0 10px;} </style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+  const { Stat, DataTable, PipelineStatus, FreshnessBadge, CurrencyValue, ProgressMeter } = window.SWISSDesignSystem_06a3a3;
+  const rows = [
+    { id:1, name:'fct_payments', rows:48210293, size:12.4, updated:'PipelineStatus' },
+    { id:2, name:'dim_customer', rows:2841192, size:1.1, updated:'ok' },
+    { id:3, name:'stg_transactions', rows:91238471, size:31.8, updated:'ok' },
+  ];
+  function Demo() {
+    return (
+      <div style={{ display:'flex', flexDirection:'column', gap:22 }}>
+        <div style={{ display:'grid', gridTemplateColumns:'repeat(3,1fr)', gap:16 }}>
+          <Stat label="Deposits (CHF)" value="1.28" unit="B" delta={3.4} trend={[6,7,6,8,8,9,9]} />
+          <Stat label="Cost / query" value="0.021" unit="$" delta={-8.2} invertDelta trend={[9,8,8,7,6,6,5]} trendColor="var(--green-500)" caption="↓ good" />
+          <Stat label="Pipeline SLA" value="99.4" unit="%" delta={0.3} trend={[97,98,98,99,99,99]} />
+        </div>
+        <div>
+          <div className="lbl" style={{display:'flex',justifyContent:'space-between'}}><span>Warehouse tables</span><FreshnessBadge ageMinutes={4} /></div>
+          <DataTable
+            columns={[
+              { key:'name', header:'Table', mono:true },
+              { key:'rows', header:'Rows', align:'right', mono:true, render:r=>r.rows.toLocaleString('de-CH') },
+              { key:'size', header:'Size', align:'right', mono:true, render:r=>r.size+' GB' },
+              { key:'updated', header:'Last run', render:r=> r.updated==='ok' ? <PipelineStatus state="success" size="sm" detail="1m" /> : <PipelineStatus state="running" size="sm" /> },
+            ]}
+            rows={rows} zebra />
+        </div>
+        <ProgressMeter label="Warehouse storage" value={45.3} max={64} unit=" TB" tone="brand" />
+      </div>
+    );
+  }
+  ReactDOM.createRoot(document.getElementById('root')).render(<Demo />);
+</script>
+</body>
+</html>

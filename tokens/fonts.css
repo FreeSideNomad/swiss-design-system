@@ -1,0 +1,8 @@
+/* ============================================================
+   Ledger — Webfonts (ground truth: apps/web/src/index.css)
+   Geist (sans) · Geist Mono (data/IDs/amounts) · Source Serif 4.
+   All three are on Google Fonts — loaded from CDN here. Swap to
+   self-hosted files for production/offline.
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800;900&family=Geist+Mono:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap');

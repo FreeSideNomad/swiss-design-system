@@ -1,0 +1,50 @@
+<!-- @dsCard group="Components" viewport="700x420" name="Surfaces — card, tabs, toast, tooltip, dialog" subtitle="Containers, navigation & feedback" -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../styles.css">
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="../../_ds_bundle.js"></script>
+<style> body { margin:0; padding:24px; background:var(--surface-page); } </style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+  const { Card, Tabs, Toast, Tooltip, Dialog, Button, Badge, Icon } = window.SWISSDesignSystem_06a3a3;
+  function Demo() {
+    const [open, setOpen] = React.useState(false);
+    return (
+      <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:20, alignItems:'start' }}>
+        <Card>
+          <Tabs items={[
+            {id:'flights', label:'Flights', content:<div style={{color:'var(--text-muted)',fontFamily:'var(--font-sans)'}}>Search direct and connecting flights.</div>},
+            {id:'hf', label:'Flight + Hotel'},
+            {id:'car', label:'Car'},
+          ]} />
+        </Card>
+        <Card interactive padding="md">
+          <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:8}}>
+            <span style={{font:'var(--fw-bold) var(--fs-subtitle)/1 var(--font-sans)',color:'var(--text-strong)'}}>Business</span>
+            <Badge tone="brand" solid>Lie-flat</Badge>
+          </div>
+          <p style={{margin:0,color:'var(--text-muted)',fontFamily:'var(--font-sans)',fontSize:'var(--fs-body-s)'}}>Priority everything. Lounge access. Interactive hover card.</p>
+        </Card>
+        <Toast tone="success" title="Booking confirmed" message="Reference LXQ4T7 sent to your email." onClose={()=>{}} />
+        <div style={{display:'flex',gap:16,alignItems:'center'}}>
+          <Tooltip label="Star Alliance Gold"><span style={{display:'inline-flex',color:'var(--brand)'}}><Icon name="star" size={22} /></span></Tooltip>
+          <Button onClick={()=>setOpen(true)}>Open dialog</Button>
+        </div>
+        <Dialog open={open} onClose={()=>setOpen(false)} title="Fare conditions"
+          footer={<><Button variant="ghost" onClick={()=>setOpen(false)}>Close</Button><Button onClick={()=>setOpen(false)}>Select fare</Button></>}>
+          <p style={{margin:0}}>Changes permitted for a fee. One piece of checked baggage included. Miles earning: 100%.</p>
+        </Dialog>
+      </div>
+    );
+  }
+  ReactDOM.createRoot(document.getElementById('root')).render(<Demo />);
+</script>
+</body>
+</html>
